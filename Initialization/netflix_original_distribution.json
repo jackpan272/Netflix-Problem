@@ -1,0 +1,39 @@
+{
+  "users": 480189,
+  "movies": 17770,
+  "ratings": 100480507,
+  "density_percent": 1.177557662406687,
+  "empty_users": 0,
+  "empty_movies": 0,
+  "users_with_at_least_15": 449177,
+  "user_percentiles": [
+    1.0,
+    39.0,
+    96.0,
+    259.0,
+    17653.0
+  ],
+  "movie_percentiles": [
+    3.0,
+    192.0,
+    561.0,
+    2667.75,
+    232944.0
+  ],
+  "user_mean": 209.25199660966828,
+  "movie_mean": 5654.502363534046,
+  "star_counts": [
+    4617990,
+    10132080,
+    28811247,
+    33750958,
+    23168232
+  ],
+  "source": "https://www.kaggle.com/datasets/netflix-inc/netflix-prize-data",
+  "source_files": [
+    "combined_data_1.txt",
+    "combined_data_2.txt",
+    "combined_data_3.txt",
+    "combined_data_4.txt"
+  ]
+}
