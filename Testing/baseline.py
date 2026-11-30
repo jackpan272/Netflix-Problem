@@ -19,14 +19,20 @@ def fit_movie_means(historical_ratings):
     return movie_means, global_mean
 
 
-def predict_ratings(movie_means, visible_ratings):
-    """Estimate each new user's adjustment from their visible ratings only."""
-    observed = ~np.isnan(visible_ratings)
-    residuals = visible_ratings - movie_means
+def fit_user_adjustments(movie_means, ratings):
+    """Average each user's known rating differences from the movie means."""
+    observed = ~np.isnan(ratings)
+    residuals = ratings - movie_means
     counts = observed.sum(axis=1)
-    adjustments = np.zeros(len(visible_ratings))
+    adjustments = np.zeros(len(ratings))
     np.divide(np.nansum(residuals, axis=1), counts,
               out=adjustments, where=counts > 0)
+    return adjustments
+
+
+def predict_ratings(movie_means, visible_ratings):
+    """Estimate each new user's adjustment from their visible ratings only."""
+    adjustments = fit_user_adjustments(movie_means, visible_ratings)
     return np.clip(movie_means + adjustments[:, None], 1, 5)
 
 
