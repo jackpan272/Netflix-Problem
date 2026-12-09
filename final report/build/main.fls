@@ -2,7 +2,7 @@ PWD /Users/Patron/Desktop/Netflix Problem/final report
 INPUT /Users/Patron/Library/TinyTeX/texmf.cnf
 INPUT /Users/Patron/Library/TinyTeX/texmf-dist/web2c/texmf.cnf
 INPUT /Users/Patron/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT /Users/Patron/Desktop/Netflix Problem/final report/main.tex
+INPUT main.tex
 OUTPUT build/main.log
 INPUT /Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
 INPUT /Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
@@ -258,6 +258,16 @@ INPUT /Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/txexs.tfm
 INPUT /Users/Patron/Library/TinyTeX/texmf-dist/fonts/vf/public/newtx/ntx-Regular-tlf-ot1.vf
 INPUT /Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/txmiaX.tfm
 INPUT /Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/ntx-Regular-tlf-ot1r.tfm
+INPUT ./figures/supervised_learning_curves.pdf
+INPUT ./figures/supervised_learning_curves.pdf
+INPUT ./figures/supervised_learning_curves.pdf
+INPUT ./figures/supervised_learning_curves.pdf
+INPUT ./figures/supervised_learning_curves.pdf
+INPUT ./figures/supervised_vs_baseline.pdf
+INPUT ./figures/supervised_vs_baseline.pdf
+INPUT ./figures/supervised_vs_baseline.pdf
+INPUT ./figures/supervised_vs_baseline.pdf
+INPUT ./figures/supervised_vs_baseline.pdf
 INPUT ./figures/svd-notes-1.png
 INPUT ./figures/svd-notes-1.png
 INPUT ./figures/svd-notes-1.png

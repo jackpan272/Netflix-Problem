@@ -124,6 +124,15 @@ We also concatenate a mask vector $d$ of equal length that is $1$ if $i\in S$ an
 
 We start this supervised learning by assigning the weights small random values and the biases zero, and use momentum gradient descent on the historical users' data to update the weights and biases. For each training example, some observed ratings are revealed as input and other observed ratings are hidden from the input and used as targets. We compare the predicted residuals with the actual residuals of these hidden ratings.
 
+% BEGIN supervised-learning figures
+\clearpage
+\sourceimage[0.40]{supervised_learning_curves.pdf}
+{\small\itshape Training uses resampled hidden targets and unclipped predictions; validation uses fixed hidden targets and clipped predictions. The dashed line is the validation baseline.\par}
+
+\sourceimage[0.40]{supervised_vs_baseline.pdf}
+{\small\itshape Final new-user holdout: baseline RMSE 0.9962, neural network RMSE 0.9830 (1.32\% reduction), on the same 2,767 ratings from 68 users.\par}
+% END supervised-learning figures
+
 \heading{Method 2: Least squares on features (regression)}
 
 \textless Bohan Li currently working on this\textgreater

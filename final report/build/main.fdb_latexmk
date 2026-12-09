@@ -1,6 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796789146.25706 "/Users/Patron/Desktop/Netflix Problem/final report/main.tex" "build/main.pdf" "main" 1796789146.84126 0
-  "/Users/Patron/Desktop/Netflix Problem/final report/main.tex" 1796789146.09098 12027 0e3127f2a7158244c61ff2099a5c08da ""
+["pdflatex"] 1796789423.72012 "main.tex" "build/main.pdf" "main" 1796789424.28715 0
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
@@ -117,19 +116,21 @@
   "/Users/Patron/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1796787553 173727 5659b6c44bad7adc5eb3ac4a3d916559 ""
   "/Users/Patron/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1791170032 2264064 925403f9f21f0668afe63e4f7be0f2d7 ""
   "/Users/Patron/Library/TinyTeX/texmf.cnf" 1789269867 637 edd806fb06a89761a6034e1968af9017 ""
-  "build/main.aux" 1796789146.73576 1010 da2315a3be1f23171fb392264ef61ce2 "pdflatex"
-  "build/main.toc" 1796789146.73636 608 8513c35e683cd2e8c718376f0dcdf349 "pdflatex"
+  "build/main.aux" 1796789424.18017 1011 711ce9144edeee1750fb23cf60bd156c "pdflatex"
+  "build/main.toc" 1796789424.18091 609 e3f574cb5a0901bc853cd9ed1d320f80 "pdflatex"
   "figures/data-comparison-1.png" 1796786795.16112 359574 24e0e46e61d533c70210919bb688eed5 ""
   "figures/data-comparison-2.png" 1796786795.16212 360003 65fa20ff2db74b1c8b4bef1aa95745f4 ""
   "figures/historical-vs-new.png" 1796786795.1637 386978 d70f3f074fd54596641ee2b03ab542b0 ""
   "figures/rmse-vs-rank.png" 1796786795.16433 154653 ee94910b27f7b87797ff99bf0f81ffc7 ""
   "figures/rmse-vs-revealed.png" 1796786795.16502 163724 6f33918dee9e2833112b1a6f9c2d3ee6 ""
   "figures/singular-values.png" 1796786795.16563 112652 89ad0e4f1808111bc87b62e184dd3877 ""
+  "figures/supervised_learning_curves.pdf" 1796789422.61671 17765 0614d69d4c4a145ebe69b41713d434c8 ""
+  "figures/supervised_vs_baseline.pdf" 1796789422.61526 15470 b5d441714c58f6fb70f19d96d2fcd0fe ""
   "figures/svd-notes-1.png" 1796786795.16651 460350 9a20a95f7d3b2eee86af692b6b9c2588 ""
   "figures/svd-notes-2.png" 1796786795.16724 158722 08abcfe84157025e4f64a5fd518b9f0a ""
   "figures/testing-split.png" 1796786795.16921 242127 ba8422b2df9791ee24ae300788624f76 ""
   "figures/training-split.png" 1796786795.17049 870071 90760d85880138efd5ffe410d5c16a6c ""
-  "main.tex" 1796789146.09098 12027 0e3127f2a7158244c61ff2099a5c08da ""
+  "main.tex" 1796789422.61861 12556 a033494483681135bdc61c0f2c2e4457 ""
   (generated)
   "build/main.aux"
   "build/main.log"

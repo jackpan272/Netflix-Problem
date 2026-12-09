@@ -99,3 +99,12 @@ python3 -m unittest discover -s "Testing/supervised learning" -p 'test_*.py'
 Tests check every parameter's derivative against finite differences on a small
 masked example, observed-zero mask behavior, separation of input and targets,
 and learning on a small synthetic preference task.
+
+## Graphs from saved results
+
+After training, run `python3 "Testing/Supervised Learning/plot_results.py"`
+from the project root. This requires Matplotlib and NumPy and does not retrain
+the model. It checks the saved final predictions against the recorded RMSE,
+then writes PDF and PNG learning curves and a final baseline comparison to
+`figures/`. Compare validation with its validation baseline, and final holdout
+with its final baseline; they contain different users and ratings.

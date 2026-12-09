@@ -3,7 +3,7 @@
 \contentsline {section}{Assumptions and domain knowledge}{6}{}%
 \contentsline {section}{Goal and testing}{7}{}%
 \contentsline {section}{Method 1: Supervised learning}{7}{}%
-\contentsline {section}{Method 2: Least squares on features (regression)}{7}{}%
-\contentsline {section}{Method 3: Low-rank approximation via SVD (fill, then factor)}{8}{}%
-\contentsline {section}{Method 4: Matrix factorization by optimization (fit only the known entries)}{11}{}%
-\contentsline {section}{Remarks}{11}{}%
+\contentsline {section}{Method 2: Least squares on features (regression)}{9}{}%
+\contentsline {section}{Method 3: Low-rank approximation via SVD (fill, then factor)}{10}{}%
+\contentsline {section}{Method 4: Matrix factorization by optimization (fit only the known entries)}{13}{}%
+\contentsline {section}{Remarks}{13}{}%
