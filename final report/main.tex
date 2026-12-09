@@ -1,0 +1,159 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\urlstyle{same}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{needspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{leftmargin=*,itemsep=0.4em,topsep=0.3em}
+\newcommand{\heading}[1]{\par\Needspace{4\baselineskip}\medskip\addcontentsline{toc}{section}{#1}{\large\bfseries #1}\par}
+\newcommand{\sourceimage}[2][0.82]{%
+  \par\begin{center}%
+  \includegraphics[width=\linewidth,height=#1\textheight,keepaspectratio]{figures/#2}%
+  \end{center}\par}
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2in}
+{\Huge\bfseries The Netflix Problem\par}
+\vspace{1in}
+{\Large
+Jack Pan\par
+Jerry Luo\par
+Pranav Krishnan\par
+Bohan Li\par
+}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\heading{Initialization of Dataset:}
+
+To initialize data generation, I first started with simple cases and built from there.
+
+For the first iteration, I initialized a 5 by 6 matrix (let us denote this matrix $A$) consisting of nan in every entry, where $A_{ij}$ will represent the user $i$'s rating of movie $j$.
+
+Note here I did not distinguish the ratings of individual movies but categorized them based on genre (so movies of the same genre will have the same rating); I also started with just one distinct user.
+
+For each row (which represents a user) we randomly choose 3 entries out of 6 (which is the number of columns and also the number of movies in total), insert the user's preference of these movies. This way it simulates the actual problem where only a small portion of the total movies is rated by each individual user.
+
+From here I considered what aspects of the 1000 users by 2000 movies matrix we are currently missing. Here are the different possibilities I thought of:
+
+1.1. How to generate the distributions and the movies. Say we have 2000 movies, and if we categorize each individual movie into some genre and add random noise, it is not very realistic. (I know for the actual problem this step is not important since Netflix supplied the user ratings and data.)
+
+1.2. How to generate the distribution of users. Would we just try to categorize them into genres and add random noise as well? And also how do we ensure the distribution of historical users and movies match that of the new users.
+
+I could not really think of a plausible method to generate random users and movies indistinguishable from a real data set, so I decided to just use the actual data from the original challenge. But now the question shifts to how we sample the data.
+
+To start let us just sample uniformly 1000 users and 2000 movies from the original data set, which I first let codex download the original data locally and then run a python script to sample it uniformly.
+
+\sourceimage{data-comparison-1.png}
+
+Here we see that the star distribution between the original data and our sample is pretty similar (Note support of movie ratings are 1,2,3,4,5). But on the other side, there are several issues we have to worry about. First, for 10000 random pairs, the percentage of pairs who shared no movies went from 12.5\% in the original data to 45.0\% in our data set, which means nearest neighbor method may struggle since there are fewer reliable similarities between movies, and that SVD may also struggle because we have less constraints, which we will take into account.
+
+Also, there are 47 users with no ratings and 761 users with no ratings, which we should replace. Therefore, first we replace the users (rows) with no ratings with those unselected users who have at least rated one movie (uniformly). Then after this, we apply the same procedure on the movies (columns). Note that the order matters here. Since even though the python's rng is pseudorandom, the new users might have a rating on a movie that has zero ratings, and therefore that movie can be kept because it now has one rating.
+
+\sourceimage{data-comparison-2.png}
+
+Now for this sample if we select 10000 random pairs, the percentage of pairs who shared no movies is 29.16\% compared to the 9.44\% from the original data, which is a substantial improvement from the first iteration.
+
+Now we should think about how to select the new users. This step is distinct from the original Netflix problem challenge since they withheld movie ratings from almost every individual user but did not release these hidden ratings after the competition, so we cannot replicate the exact problem in our project.
+
+At this stage I selected a 90-10 split, where 90\% of the users in our sample are seen as old users; whereas the other 10\% are uniformly chosen within the sample and seen as new users.
+
+\sourceimage{historical-vs-new.png}
+
+Under this comparison, we see that the historical and new data are similarly distributed enough. Therefore, we will start testing different methods on this data, and adjust the sampling if something does not work out as expected.
+
+\heading{Training on the data set:}
+
+\textbf{netflix\_sample\_1000x2000\_2.npz} provides 1000 users x 2000 movies. Valid entries are integer values from 1 to 5 inclusive, and if a rating does not exist then the entry is NaN. This matrix is mostly empty as intended, with only 40,877 entries filled (2.0\%). One assumption we made is that every user and every movie has at least one rating. The median user has 21 ratings (range 1 to 482). (We will de-emphasize recommending movies to people without any preferences for now).
+
+We split the data into two parts, training and testing.
+
+\sourceimage[0.55]{training-split.png}
+{\small\itshape Fig 1: Breakdown of the data with one dot representing one give data point and white representing NaN. We use the blue data as training and orange data as testing.\par}
+
+\sourceimage[0.55]{testing-split.png}
+{\small\itshape Fig 2: breakdown of testing data. Blue: given to the model as input. Orange: withheld from the model and used to test the accuracy of the model. Note all white elements will still be assigned a number.\par}
+
+\heading{Assumptions and domain knowledge}
+
+\begin{enumerate}
+\item Users with similar interests in one area often have a shared interest in another area
+\item Taste is driven by a small number of hidden factors, such as genre, tone, era, or ``blockbuster vs. indie''. A user's rating is roughly how well their preferences line up with a movie's factors. \textit{(This is the low-rank assumption: $R\approx UV^\top$ with $k\ll1000$.)}
+\item Movies have an inherent quality, so some are rated higher by almost everyone. \textit{(Can potentially justify a per-movie mean term, e.g. if Avengers: Endgame is overwhelming popular we should probably recommend it to everyone)}
+\item Users differ in how harshly they rate, so one person's 3 is another's 4. \textit{(This justifies a per-user offset or normalzing the ratings in term of that user's percentile or z score, as in the baseline.)}
+\item Similar movies get similar ratings from the same user. If you liked one Lord of the Rings film, you likely liked the others. \textit{(This motivates item--item similarity and nearest neighbors.)}
+\item A user's taste is stable over the period the data covers. \textit{(We ignore when ratings were made as tracking preference evolution adds another dimension and is too complicated for this project).}
+\item Missing ratings are not random. People tend to watch, and so rate, movies they expect to like, so unrated movies skew lower than rated ones. \textit{(Though if a user has too few ratings they are probably new to the application so we should still shift the recommendations a bit so that this is only a small ``nudge'' factor).}
+\item Ratings are bounded integers from 1 to 5, so predictions should be clipped to $[1,5]$.
+\item Ten ratings carry limited information. Predictions for a new user should lean on population averages and shrink toward them when evidence is weak. \textit{(This is the reason for regularization, $\lambda$.)}
+\end{enumerate}
+
+\heading{Goal and testing}
+
+The input to this problem is a new user with a \textbf{small number of ratings from that user}, and we are trying to design an algorithm based on numerical analysis that predict these ratings without seeing them. We will measure prediction error using root mean squared error (RMSE) over the known ratings hidden for evaluation: $\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{(u,i)\in H}(\widehat r_{ui}-r_{ui})^2}$, where $H$ is the set of hidden ratings and $N=|H|$. RMSE gives larger errors more weight because it squares each error before averaging and taking the square root.
+
+\heading{Method 1: Supervised learning}
+
+We first compute a user adjustment metric denoted as $b$, defined as $b=\frac{1}{|S|}\sum_{i\in S}(r_i-m_i)$, where $r_i$ is the user's rating, $m_i$ is the movie's average among historical users, and $S$ is the set of movies whose ratings are revealed as input.
+
+With this $b$ we define a baseline $a_i=b+m_i$.
+
+Now with this baseline in mind we define the residual vector $x$ for each user as the user's actual ratings minus the baseline, and zero otherwise:
+\[
+x_i=\begin{cases}
+r_i-a_i,&i\in S,\\
+0,&i\notin S.
+\end{cases}
+\]
+We also concatenate a mask vector $d$ of equal length that is $1$ if $i\in S$ and $0$ otherwise, to distinguish a revealed rating equal to the baseline from a rating not revealed as input. With this augmented vector denoted by $s=(x^\top,d^\top)^\top$, we define $t=W_1s+c_1$, where $W_1$ is the weight matrix and $c_1$ is the bias vector. Now define $q=\tanh(t)$ to introduce nonlinearity, and define the predicted residual vector as $\widehat e=W_2q+c_2$. Adding the baseline gives the predicted rating $\widehat r_i=a_i+\widehat e_i$.
+
+We start this supervised learning by assigning the weights small random values and the biases zero, and use momentum gradient descent on the historical users' data to update the weights and biases. For each training example, some observed ratings are revealed as input and other observed ratings are hidden from the input and used as targets. We compare the predicted residuals with the actual residuals of these hidden ratings.
+
+\heading{Method 2: Least squares on features (regression)}
+
+\textless Bohan Li currently working on this\textgreater
+
+\clearpage
+\heading{Method 3: Low-rank approximation via SVD (fill, then factor)}
+
+\sourceimage[0.87]{svd-notes-1.png}
+
+\clearpage
+\sourceimage[0.40]{svd-notes-2.png}
+\sourceimage[0.45]{rmse-vs-revealed.png}
+
+Note baseline is movie mean plus a user offset, the model with no taste directions.
+
+\clearpage
+\sourceimage[0.45]{rmse-vs-rank.png}
+\sourceimage[0.45]{singular-values.png}
+
+\clearpage
+\heading{Method 4: Matrix factorization by optimization (fit only the known entries)}
+
+\textless Bohan Li currently working on this\textgreater
+
+\heading{Remarks}
+
+In the original netflix problem, non integer predictions are allowed, winners usually (since it was a progression of challenges) involved svd, k nearest neighbors, and neural networks. Two teams had almost identical results at the end but one team won because they submitted the result 20 minutes earlier. People questioned if rmse was an apt metric since just a 1\% fluctuation could completely change a user's top 10 movies.
+
+The winning team showed a 10.06\% improvement from netflix' own algorithm and a 0.8567 RMSE. We suspect that we only obtained low single digit improvement due to the scarcity in data such that the SVD or other method does not work as well; simplicity in our algorithms; and fundamental differences between our version and the original problem (for example in the original problem I think they did not have new users but rather just did not have access to hidden data from the old users )
+
+Four netflix users sued netflix because it was possible to track down users using the given data set.
+
+\end{document}

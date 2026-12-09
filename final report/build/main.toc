@@ -1,0 +1,9 @@
+\contentsline {section}{Initialization of Dataset:}{1}{}%
+\contentsline {section}{Training on the data set:}{5}{}%
+\contentsline {section}{Assumptions and domain knowledge}{6}{}%
+\contentsline {section}{Goal and testing}{7}{}%
+\contentsline {section}{Method 1: Supervised learning}{7}{}%
+\contentsline {section}{Method 2: Least squares on features (regression)}{7}{}%
+\contentsline {section}{Method 3: Low-rank approximation via SVD (fill, then factor)}{8}{}%
+\contentsline {section}{Method 4: Matrix factorization by optimization (fit only the known entries)}{11}{}%
+\contentsline {section}{Remarks}{11}{}%
