@@ -151,7 +151,84 @@ For each training example, some observed ratings are revealed as input and other
 
 
 \clearpage
-\heading{Method 2: Low-rank approximation via SVD (fill, then factor)}
+\heading{Method 2: Least squares on features (regression)}
+
+We predict ratings for a new user from up to ten visible ratings. Method 5 learns the movie features from historical users. Method 2 fits five preference coefficients for the new user while keeping those features fixed.
+
+\subsection*{Training data and visible ratings}
+
+The group's Netflix sample contains 1,000 users, 2,000 movies and 40,877 observed ratings. The 900 historical users supply 37,270 training ratings. We compute the historical mean $\mu=3.61894$ stars and learn a movie offset $b_j$ and a five-dimensional feature vector $q_j$ for each of the 1,948 movies with historical ratings. These estimates are fixed before a new user arrives.
+
+We use the group's saved split (random seed 11). For each of the 100 new users, the group reveals ten randomly selected ratings, or all available ratings if the user has fewer than ten. The remaining observed ratings are held out for scoring.
+
+\subsection*{Estimating the user's baseline rating}
+
+Let $S$ be the movies the new user has visibly rated, $n$ their number, and $\bar r$ the mean of those ratings. The baseline $c$ estimates the user's usual rating level.
+
+\[
+c=\mu+\alpha(\bar r-\mu),\qquad \alpha=1-\exp(-n/\tau),\qquad \tau=8.
+\]
+
+The user's own mean receives weight $\alpha$ and the historical mean receives weight $1-\alpha$. Two favorite films can give a misleadingly high sample mean. As more ratings become visible, the user's own mean receives more weight, with a smaller increase for each additional rating. A larger $\tau$ would shift the weight more slowly. At $\tau=8$ the user's weight first exceeds one half at six ratings.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\hline
+\textbf{Visible ratings} & \textbf{User's weight} & \textbf{Historical weight} \\
+\hline
+2 & 22.12\% & 77.88\% \\
+5 & 46.47\% & 53.53\% \\
+10 & 71.35\% & 28.65\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{minipage}{\linewidth}\centering\includegraphics[width=\linewidth]{figures/user-rating-weight.png}\par
+{\small\itshape Weight on the user's mean, $\alpha$. The blue curve on the left uses $\tau=8$, the value used in this study. The vertical dashed line on the right marks the same value.\par}\end{minipage}
+
+\subsection*{Turning observed ratings into regression targets}
+
+For movie $j$, $r_j$ is the star rating the new user actually gave. The regression target $y_j$ is the part left after subtracting the user's baseline and the historical movie offset.
+
+\[
+y_j=r_j-c-b_j.
+\]
+
+Suppose the user gives movie A five stars. With $c$ = 3.8 and $b_A$ = +0.4, the two terms already predict 4.2 stars. The regression target is +0.8 stars. A four-star rating for the same movie would give a target of $-0.2$ stars. In both cases, the regression learns the additional contribution associated with the user's preferences.
+
+\subsection*{Fitting preferences with ridge regression and QR}
+
+Each row of $X$ holds $q_j$ for one visible movie with historical coverage. The corresponding entry of $y$ holds its adjusted rating. If $m$ of the user's visible movies have features, $X$ has $m$ rows and five columns. The five entries of $p$ are the preference coefficients. The vector $Xp$ gives the predicted preference contributions for those $m$ movies.
+
+\[
+\min_p\;\lVert Xp-y\rVert_2^2+\lambda_{\rm new}\lVert p\rVert_2^2,\qquad\lambda_{\rm new}=0.1.
+\]
+
+The first term adds the squared errors on the visible movies. In the example above, a predicted contribution of +0.5 gives 4.7 stars in total. The residual contributes $(0.5-0.8)^2=(4.7-5)^2=0.09$ to the sum. The second term shrinks the preference coefficients. If ten similar movies give little information about one direction of taste, the penalty limits how much the estimate can move in that direction. A positive penalty gives a unique solution even when the columns of $X$ are dependent.
+
+We append $\sqrt{0.1}$ times the five-dimensional identity matrix to $X$ and five zeros to $y$, then solve the augmented least squares system by QR factorization. With ten covered movies the system is $15\times5$. With nine it is $14\times5$. QR avoids forming the normal equations, which square the design matrix's condition number.
+
+\subsection*{Predicting and testing}
+
+For a movie with historical coverage, the predicted rating is $c+b_j+q_j^\top p$. For the 52 movies with no historical ratings, the movie offset and preference contribution are set to zero. A visible rating of such a movie still helps estimate $c$. For example, with ten visible ratings including one uncovered movie, all ten determine $c$ and nine enter $X$. The group file contains 16 such visible ratings and 39 such hidden ratings. All 39 receive the prediction $c$ and are included in the test.
+
+We take inputs from visible\_ratings in Testing/evaluation\_data.npz and use holdout\_ratings only for scoring. We clip predictions to [1, 5], retain fractional stars, and weight each hidden rating equally. The 100 users supplied 840 visible ratings. Of these users, 68 had a combined 2,767 hidden ratings and 32 had none. A top-20 recommendation list, if requested, would rank training-covered movies the user has not visibly rated. The experiment below measures rating prediction error.
+
+\subsection*{Results on the shared holdout}
+
+\begin{center}
+\begin{tabular}{@{}p{0.52\linewidth}rr@{}}
+\hline
+\textbf{Predictor} & \textbf{RMSE (stars)} & \textbf{MAE (stars)} \\
+\hline
+Group baseline: movie mean + user adjustment & 0.9962 & 0.7662 \\
+Our full model: Method 5 features + Method 2 regression & 1.1575 & 0.8791 \\
+\hline
+\end{tabular}
+\end{center}
+
+\clearpage
+\heading{Method 3: Low-rank approximation via SVD (fill, then factor)}
 
 \sourceimage[0.87]{svd-notes-1.png}
 
@@ -168,13 +245,13 @@ Note baseline is movie mean plus a user offset, the model with no taste directio
 \clearpage
 
 
-\heading{Method 3: Iterative SVD / matrix completion (handle the NaNs properly)}
+\heading{Method 4: Iterative SVD / matrix completion (handle the NaNs properly)}
 
-The problem with the previous approach (Method 2) is that NaN/empty values are filled in with the following procedure (cropped from image in Method 2):
+The problem with the previous approach (method 3) is that NaN/empty values are filled in with the following procedure (cropped from image in method 3):
 
 \sourceimage[0.30]{svd-fill-crop.png}
 
-Since 98\% of our dataset matrix is filled with empty vals, Method 2 works off filling in NaNs with averages based on the 900 historical user ratings we already have. Method 2 treats these filled in values as real ratings so rather than just running SVD on those averages ONCE, iterative SVD continuously computes new guesses recalibrated from its previous guesses.
+Since 98\% of our dataset matrix is filled with empty vals, method 3 works off filling in NaNs with averages based on the 900 historical user ratings we already have. Method 3 treats these filled in values as real ratings so rather than just running SVD on those averages ONCE, iterative SVD continuously computes new guesses recalibrated from its previous guesses.
 
 \sourceimage[0.40]{m4_overfitting.png}
 
@@ -184,10 +261,68 @@ After each SVD iteration I applied a ``penalty'' to minimize the strength of eve
 
 \sourceimage[0.40]{m4_convergence.png}
 
-Ultimately RMSE came out to be 0.9908 for the finalized version of soft imputation + iterative SVD over 20 random splits (which basically matched the tuned SVD model in Method 2) but this process still shows a nice way to reduce inaccuracy from the 1.0127 model with no taste directions. The improvement in accuracy is not to be credited to the iterative model though since it didn't find anything the tuned SVD model found. The applied ridge penalty reduced inaccuracy by 2\% and the soft imputation process allowed the iterations to converge faster.
+Ultimately RMSE came out to be 0.9908 for the finalized version of soft imputation + iterative SVD over 20 random splits (which basically matched the tuned SVD model in method 3) but this process still shows a nice way to reduce inaccuracy from the 1.0127 model with no taste directions. The improvement in accuracy is not to be credited to the iterative model though since it didn't find anything the tuned SVD model found. The applied ridge penalty reduced inaccuracy by 2\% and the soft imputation process allowed the iterations to converge faster.
 
 \clearpage
 
+\heading{Method 5: Matrix factorization by optimization (fit only the known entries)}
+
+We learn a feature vector and an offset for each movie from historical users. We then freeze both so Method 2 can predict ratings for new users. The historical training error measures how well the factors fit observed ratings. The shared new-user test measures how well the learned features transfer.
+
+\subsection*{Historical data and fixed user baselines}
+
+We read historical\_ratings.csv from Initialization/user\_split\_90\_10 in the group repository. It contains 900 historical users and 2,000 movie columns. The training set $\Omega$ consists of the 37,270 observed user--movie ratings. Among the 2,000 movies, 1,948 have at least one historical rating. A blank cell has no known star value, so it contributes no squared error. The 100 new users remain separate throughout historical training. 
+
+The historical mean $\mu$ is 3.61894 stars. For each historical user $i$, we count their training ratings $n_i$ and compute their mean $\bar r_i$. We fix $c_i=\mu+[1-\exp(-n_i/8)](\bar r_i-\mu)$. A user with few ratings receives more weight on the historical average. Fixing $c_i$ lets the movie effects describe departures from that user's usual rating level.
+
+\subsection*{Model and objective}
+
+For historical user $i$ and movie $j$, $b_j$ is a movie offset, and $p_i$ and $q_j$ are five-dimensional user and movie vectors. The offset captures how much the movie tends to score above or below users' baselines. The dot product captures the additional contribution of a particular user's preferences.
+
+\[
+\widehat r_{ij}=c_i+b_j+p_i^\top q_j.
+\]
+
+Let $P$ and $Q$ contain the user and movie vectors, and $b$ the movie offsets. We minimize the penalized sum of squared errors:
+
+\[
+L=\sum_{(i,j)\in\Omega}(r_{ij}-\widehat r_{ij})^2+\lambda_f\bigl(\lVert P\rVert_F^2+\lVert Q\rVert_F^2\bigr)+\lambda_b\lVert b\rVert_2^2.
+\]
+
+Here $r_{ij}$ is the recorded rating. A five-star rating predicted as 4.7 contributes 0.09 stars squared to the first term. Each squared Frobenius norm sums the squared entries of its matrix. The separate penalties shrink user and movie vectors and movie offsets, limiting the size of effects supported by sparse observations.
+
+\subsection*{Alternating updates and stopping rule}
+
+We use $k$ = 5, $\lambda_f$ = 0.1, $\lambda_b$ = 1 and $\tau=8$. We initialize user vectors and offsets at zero and draw the covered movies' factor entries from a normal distribution with mean zero and standard deviation 0.1 (seed 20261101). Each ALS iteration has three updates.
+
+\begin{enumerate}
+\item Update user vectors. Hold movie factors and offsets fixed. For each user, use the features of the movies they rated. Subtract their baseline and the corresponding movie offsets from the ratings and solve a ridge regression for their vector.
+\item Update movie vectors. Hold the updated user vectors and current movie offsets fixed. For each movie, regress its adjusted ratings on the vectors of the users who rated it. Both vector updates use the same augmented QR ridge solver and $\lambda_f$.
+\item Update movie offsets. Subtract each user's baseline and the current interaction from the observed ratings for a movie. Sum those residuals and divide by the movie's rating count plus $\lambda_b$. With $\lambda_b$ = 1, a movie with one rating retains half of its mean residual and a movie with ten retains 10/11, about 91\%.
+\end{enumerate}
+
+We stop when the relative decrease in $L$ falls below 0.00001 or after 100 iterations. The objective fell from 36,344.04 to 16,662.14. At iteration 100 the relative decrease was 0.00016048, so the iteration cap ended training. The final historical RMSE was 0.6512 stars, calculated from the raw rating errors before any clipping and excluding penalty terms.
+
+\subsection*{Testing the learned features on new users}
+
+We freeze $b$ and $Q$. For a new user, Method 2 computes $c$ from all their visible ratings, then fits a new preference vector by ridge regression with $\lambda_{\rm new}$ = 0.1 using visible movies with historical coverage. It predicts $c+b_j+q_j^\top p$. For any of the 52 movies without historical observations we set the offset and feature vector to zero, giving the prediction $c$.
+
+We read visible\_ratings and holdout\_ratings from the group's saved Testing/evaluation\_data.npz file. The group reveals up to ten observed ratings per user (random seed 11) and holds out all remaining observed ratings. The 100 new users supply 840 visible ratings, including 16 for movies with no historical ratings. The 68 users with ratings left to score contribute 2,767 hidden ratings. We score all of them, including the 39 for movies with no historical ratings.
+
+\subsection*{Results and interpretation}
+
+\begin{center}
+\begin{tabular}{@{}p{0.52\linewidth}rr@{}}
+\hline
+\textbf{Predictor on the same new users} & \textbf{RMSE (stars)} & \textbf{MAE (stars)} \\
+\hline
+Group baseline: movie mean + user adjustment & 0.9962 & 0.7662 \\
+Our full model: historical ALS + new-user ridge & 1.1575 & 0.8791 \\
+\hline
+\end{tabular}
+\end{center}
+
+\clearpage
 \heading{Remarks}
 
 In the original Netflix Problem, non integer predictions are allowed, winners usually (since it was a progression of challenges) involved svd, k nearest neighbors, and neural networks. Two teams had almost identical results at the end but one team won because they submitted the result 20 minutes earlier. People questioned if rmse was an apt metric since just a 1\% fluctuation could completely change a user's top 10 movies.
