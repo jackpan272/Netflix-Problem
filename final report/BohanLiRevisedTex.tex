@@ -284,10 +284,11 @@ Our full model: historical ALS + new-user ridge & 1.1575 & 0.8791 \\
 
 \heading{Remarks}
 
-In the original netflix problem, non integer predictions are allowed, winners usually (since it was a progression of challenges) involved svd, k nearest neighbors, and neural networks. Two teams had almost identical results at the end but one team won because they submitted the result 20 minutes earlier. People questioned if rmse was an apt metric since just a 1\% fluctuation could completely change a user's top 10 movies.
 
-The winning team showed a 10.06\% improvement from netflix' own algorithm and a 0.8567 RMSE. We suspect that we only obtained low single digit improvement due to the scarcity in data such that the SVD or other method does not work as well; simplicity in our algorithms; and fundamental differences between our version and the original problem (for example in the original problem I think they did not have new users but rather just did not have access to hidden data from the old users )
+In the original Netflix Problem, non integer predictions are allowed, winners usually (since it was a progression of challenges) involved svd, k nearest neighbors, and neural networks. Two teams had almost identical results at the end but one team won because they submitted the result 20 minutes earlier. People questioned if rmse was an apt metric since just a 1\% fluctuation could completely change a user's top 10 movies.
 
-Four netflix users sued netflix because it was possible to track down users using the given data set.
+The winning team showed a 10.06\% improvement from Netflix' own algorithm and a 0.8567 RMSE. We suspect that we only obtained low single digit improvement due to the scarcity in data such that the SVD or other method does not work as well; simplicity in our algorithms; and fundamental differences between our version and the original problem (for example in the original problem they did not have new users but rather just did not have access to hidden data from the old users )
+
+Four Netflix users sued Netflix because it was possible to track down users using the given data set.
 
 \end{document}

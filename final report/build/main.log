@@ -1,10 +1,10 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.4)  8 DEC 2026 22:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.4)  8 DEC 2026 23:10
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
  %&-line parsing enabled.
-**main.tex
-(./main.tex
+**"/Users/Patron/Desktop/Netflix Problem/final report/main.tex"
+(/Users/Patron/Desktop/Netflix Problem/final report/main.tex
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
 (/Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
@@ -497,167 +497,169 @@ LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
 (Font)              scaled to size 12.0pt on input line 42.
 LaTeX Font Info:    Font shape `T1/ntxtlf/b/n' will be
 (Font)              scaled to size 12.0pt on input line 42.
-LaTeX Font Info:    Trying to load font information for OT1+minntx on input line 46.
+LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
+(Font)              scaled to size 10.95pt on input line 59.
+LaTeX Font Info:    Trying to load font information for OT1+minntx on input line 59.
  (/Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/newtx/ot1minntx.fd
 File: ot1minntx.fd 2023/09/09 v1.1 font definition file for OT1/minntx
 )
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 10.95pt on input line 46.
+(Font)              scaled to size 10.95pt on input line 59.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `minntx' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 8.0pt on input line 46.
+(Font)              scaled to size 8.0pt on input line 59.
 LaTeX Font Info:    Font shape `OT1/minntx/m/n' will be
-(Font)              scaled to size 6.1pt on input line 46.
+(Font)              scaled to size 6.1pt on input line 59.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 10.95pt on input line 46.
+(Font)              scaled to size 10.95pt on input line 59.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 8.0pt on input line 46.
+(Font)              scaled to size 8.0pt on input line 59.
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 6.1pt on input line 46.
+(Font)              scaled to size 6.1pt on input line 59.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 10.95pt on input line 46.
+(Font)              scaled to size 10.95pt on input line 59.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 8.0pt on input line 46.
+(Font)              scaled to size 8.0pt on input line 59.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.1pt on input line 46.
+(Font)              scaled to size 6.1pt on input line 59.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 10.95pt on input line 46.
+(Font)              scaled to size 10.95pt on input line 59.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 8.0pt on input line 46.
+(Font)              scaled to size 8.0pt on input line 59.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.1pt on input line 46.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 46.
+(Font)              scaled to size 6.1pt on input line 59.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 59.
  (/Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (/Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 46.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 59.
  (/Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (/Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 46.
+LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 59.
  (/Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/newtx/untxmia.fd
 File: untxmia.fd 2024/04/09 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 10.95pt on input line 46.
+(Font)              scaled to size 10.95pt on input line 59.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 8.0pt on input line 46.
+(Font)              scaled to size 8.0pt on input line 59.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.1pt on input line 46.
-LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 46.
+(Font)              scaled to size 6.1pt on input line 59.
+LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 59.
  (/Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/newtx/untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 10.95pt on input line 46.
+(Font)              scaled to size 10.95pt on input line 59.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 8.0pt on input line 46.
+(Font)              scaled to size 8.0pt on input line 59.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.1pt on input line 46.
-LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 46.
+(Font)              scaled to size 6.1pt on input line 59.
+LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 59.
  (/Users/Patron/Library/TinyTeX/texmf-dist/tex/latex/newtx/untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 10.95pt on input line 46.
+(Font)              scaled to size 10.95pt on input line 59.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 8.0pt on input line 46.
+(Font)              scaled to size 8.0pt on input line 59.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.1pt on input line 46.
+(Font)              scaled to size 6.1pt on input line 59.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 10.95pt on input line 46.
+(Font)              scaled to size 10.95pt on input line 59.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 8.0pt on input line 46.
+(Font)              scaled to size 8.0pt on input line 59.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.1pt on input line 46.
-<figures/data-comparison-1.png, id=11, 1322.9425pt x 1405.25pt>
-File: figures/data-comparison-1.png Graphic file (type png)
-<use figures/data-comparison-1.png>
-Package pdftex.def Info: figures/data-comparison-1.png  used on input line 62.
-(pdftex.def)             Requested size: 469.73872pt x 498.96373pt.
+(Font)              scaled to size 6.1pt on input line 59.
  [1
 
-] [2 <./figures/data-comparison-1.png (PNG copy)>]
-<figures/data-comparison-2.png, id=20, 1345.025pt x 1403.2425pt>
+{/Users/Patron/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc}]
+<figures/data-comparison-1.png, id=18, 1322.9425pt x 1405.25pt>
+File: figures/data-comparison-1.png Graphic file (type png)
+<use figures/data-comparison-1.png>
+Package pdftex.def Info: figures/data-comparison-1.png  used on input line 90.
+(pdftex.def)             Requested size: 469.73872pt x 498.96373pt.
+ [2
+
+] [3 <./figures/data-comparison-1.png (PNG copy)>]
+<figures/data-comparison-2.png, id=26, 1345.025pt x 1403.2425pt>
 File: figures/data-comparison-2.png Graphic file (type png)
 <use figures/data-comparison-2.png>
-Package pdftex.def Info: figures/data-comparison-2.png  used on input line 68.
+Package pdftex.def Info: figures/data-comparison-2.png  used on input line 96.
 (pdftex.def)             Requested size: 469.76015pt x 490.09306pt.
- [3 <./figures/data-comparison-2.png (PNG copy)>]
-<figures/historical-vs-new.png, id=24, 1316.92pt x 1533.73pt>
+ [4 <./figures/data-comparison-2.png (PNG copy)>]
+<figures/historical-vs-new.png, id=30, 1316.92pt x 1533.73pt>
 File: figures/historical-vs-new.png Graphic file (type png)
 <use figures/historical-vs-new.png>
-Package pdftex.def Info: figures/historical-vs-new.png  used on input line 76.
+Package pdftex.def Info: figures/historical-vs-new.png  used on input line 104.
 (pdftex.def)             Requested size: 457.95491pt x 533.34993pt.
- [4 <./figures/historical-vs-new.png (PNG copy)>]
-<figures/training-split.png, id=28, 1864.9675pt x 1124.2pt>
+ [5 <./figures/historical-vs-new.png (PNG copy)>]
+<figures/training-split.png, id=35, 1864.9675pt x 1124.2pt>
 File: figures/training-split.png Graphic file (type png)
 <use figures/training-split.png>
-Package pdftex.def Info: figures/training-split.png  used on input line 86.
+Package pdftex.def Info: figures/training-split.png  used on input line 114.
 (pdftex.def)             Requested size: 469.74095pt x 283.15924pt.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/n' will be
-(Font)              scaled to size 10.0pt on input line 87.
+(Font)              scaled to size 10.0pt on input line 115.
 LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
-(Font)              scaled to size 10.0pt on input line 87.
-<figures/testing-split.png, id=29, 1885.0425pt x 1124.2pt>
+(Font)              scaled to size 10.0pt on input line 115.
+<figures/testing-split.png, id=36, 1885.0425pt x 1124.2pt>
 File: figures/testing-split.png Graphic file (type png)
 <use figures/testing-split.png>
-Package pdftex.def Info: figures/testing-split.png  used on input line 89.
+Package pdftex.def Info: figures/testing-split.png  used on input line 117.
 (pdftex.def)             Requested size: 469.73502pt x 280.14015pt.
- [5 <./figures/training-split.png (PNG copy)>]
-LaTeX Font Info:    Font shape `T1/ntxtlf/m/it' will be
-(Font)              scaled to size 10.95pt on input line 96.
- [6{/Users/Patron/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc} <./figures/testing-split.png (PNG copy)>] [7]
-<figures/supervised_learning_curves.pdf, id=45, 514.32103pt x 275.83003pt>
+ [6 <./figures/training-split.png (PNG copy)>] [7 <./figures/testing-split.png (PNG copy)>] [8]
+<figures/supervised_learning_curves.pdf, id=49, 514.32103pt x 275.83003pt>
 File: figures/supervised_learning_curves.pdf Graphic file (type pdf)
 <use figures/supervised_learning_curves.pdf>
-Package pdftex.def Info: figures/supervised_learning_curves.pdf  used on input line 129.
+Package pdftex.def Info: figures/supervised_learning_curves.pdf  used on input line 145.
 (pdftex.def)             Requested size: 469.75941pt x 251.93164pt.
-<figures/supervised_vs_baseline.pdf, id=46, 442.05101pt x 268.60301pt>
+<figures/supervised_vs_baseline.pdf, id=50, 442.05101pt x 268.60301pt>
 File: figures/supervised_vs_baseline.pdf Graphic file (type pdf)
 <use figures/supervised_vs_baseline.pdf>
-Package pdftex.def Info: figures/supervised_vs_baseline.pdf  used on input line 132.
+Package pdftex.def Info: figures/supervised_vs_baseline.pdf  used on input line 148.
 (pdftex.def)             Requested size: 428.1819pt x 260.17574pt.
- [8
+ [9
 
- <./figures/supervised_learning_curves.pdf> <./figures/supervised_vs_baseline.pdf>] [9]
-<figures/svd-notes-1.png, id=144, 1210.5225pt x 1638.12pt>
+ <./figures/supervised_learning_curves.pdf> <./figures/supervised_vs_baseline.pdf>]
+<figures/svd-notes-1.png, id=145, 1210.5225pt x 1638.12pt>
 File: figures/svd-notes-1.png Graphic file (type png)
 <use figures/svd-notes-1.png>
-Package pdftex.def Info: figures/svd-notes-1.png  used on input line 143.
+Package pdftex.def Info: figures/svd-notes-1.png  used on input line 156.
 (pdftex.def)             Requested size: 418.16638pt x 565.87689pt.
  [10
 
  <./figures/svd-notes-1.png (PNG copy)>]
-<figures/svd-notes-2.png, id=148, 1200.485pt x 602.25pt>
+<figures/svd-notes-2.png, id=149, 1200.485pt x 602.25pt>
 File: figures/svd-notes-2.png Graphic file (type png)
 <use figures/svd-notes-2.png>
-Package pdftex.def Info: figures/svd-notes-2.png  used on input line 146.
+Package pdftex.def Info: figures/svd-notes-2.png  used on input line 159.
 (pdftex.def)             Requested size: 469.7443pt x 235.65767pt.
-<figures/rmse-vs-revealed.png, id=149, 1180.41pt x 778.91pt>
+<figures/rmse-vs-revealed.png, id=150, 1180.41pt x 778.91pt>
 File: figures/rmse-vs-revealed.png Graphic file (type png)
 <use figures/rmse-vs-revealed.png>
-Package pdftex.def Info: figures/rmse-vs-revealed.png  used on input line 147.
+Package pdftex.def Info: figures/rmse-vs-revealed.png  used on input line 160.
 (pdftex.def)             Requested size: 443.55325pt x 292.6848pt.
  [11
 
  <./figures/svd-notes-2.png (PNG copy)> <./figures/rmse-vs-revealed.png (PNG copy)>]
-<figures/rmse-vs-rank.png, id=154, 1186.4325pt x 776.9025pt>
+<figures/rmse-vs-rank.png, id=155, 1186.4325pt x 776.9025pt>
 File: figures/rmse-vs-rank.png Graphic file (type png)
 <use figures/rmse-vs-rank.png>
-Package pdftex.def Info: figures/rmse-vs-rank.png  used on input line 152.
+Package pdftex.def Info: figures/rmse-vs-rank.png  used on input line 165.
 (pdftex.def)             Requested size: 446.993pt x 292.70099pt.
-<figures/singular-values.png, id=155, 1186.4325pt x 788.9475pt>
+<figures/singular-values.png, id=156, 1186.4325pt x 788.9475pt>
 File: figures/singular-values.png Graphic file (type png)
 <use figures/singular-values.png>
-Package pdftex.def Info: figures/singular-values.png  used on input line 153.
+Package pdftex.def Info: figures/singular-values.png  used on input line 166.
 (pdftex.def)             Requested size: 440.14989pt x 292.68849pt.
  [12
 
@@ -670,18 +672,18 @@ L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 9828 strings out of 469040
- 151197 string characters out of 5456350
+ 9833 strings out of 469040
+ 151416 string characters out of 5456350
  583673 words of memory out of 5000000
- 38683 multiletter control sequences out of 15000+600000
- 684946 words of font info for 150 fonts, out of 8000000 for 9000
+ 38685 multiletter control sequences out of 15000+600000
+ 685763 words of font info for 152 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 74i,7n,77p,1001b,309s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txsys.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
-Output written on build/main.pdf (15 pages, 3469187 bytes).
+ 74i,7n,77p,1054b,333s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI5.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txsys.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmb.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmr.pfb></Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/ztmri.pfb>
+Output written on build/main.pdf (15 pages, 3475071 bytes).
 PDF statistics:
- 201 PDF objects out of 1000 (max. 8388607)
- 73 compressed objects within 1 object stream
+ 206 PDF objects out of 1000 (max. 8388607)
+ 76 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  24125 words of extra memory for PDF output out of 24883 (max. 10000000)
 

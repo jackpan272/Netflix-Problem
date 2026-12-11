@@ -39,6 +39,34 @@ Bohan Li\par
 \clearpage
 \pagenumbering{arabic}
 
+\heading{Problem statement}
+
+\begin{quote}
+For our version of the problem, we are given a data set consisting of approximately 1,000 individuals and 2,000 movies. Each individual has rated only a small number of these movies, about 5 to 50 out of the 2,000 available movies.
+
+For a new user, we are initially given ratings for approximately 10 movies.
+
+Given a new user and a small number of ratings from that user, wedesign an algorithm that predicts how this person would rate movies that they have not yet seen.
+
+Some known ratings will be hidden from us and used as a holdout set. Our algorithms will predict these ratings without seeing them. Its performance will then be measured by comparing the predicted ratings with the actual ratings in the holdout set. The chosen metric is RMSE, identical as in the original problem.
+\end{quote}
+
+
+\heading{Assumptions and domain knowledge}
+
+\begin{enumerate}
+\item Users with similar interests in one area often have a shared interest in another area
+\item Taste is driven by a small number of hidden factors, such as genre, tone, era, or ``blockbuster vs. indie''. A user's rating is roughly how well their preferences line up with a movie's factors. \textit{(This is the low-rank assumption: $R\approx UV^\top$ with $k\ll1000$.)}
+\item Movies have an inherent quality, so some are rated higher by almost everyone. \textit{(Can potentially justify a per-movie mean term, e.g. if Avengers: Endgame is overwhelming popular we should probably recommend it to everyone)}
+\item Users differ in how harshly they rate, so one person's 3 is another's 4. \textit{(This justifies a per-user offset or normalzing the ratings in term of that user's percentile or z score, as in the baseline.)}
+\item Similar movies get similar ratings from the same user. If you liked one Lord of the Rings film, you likely liked the others. \textit{(This motivates item--item similarity and nearest neighbors.)}
+\item A user's taste is stable over the period the data covers. \textit{(We ignore when ratings were made as tracking preference evolution adds another dimension and is too complicated for this project).}
+\item Missing ratings are not random. People tend to watch, and so rate, movies they expect to like, so unrated movies skew lower than rated ones. \textit{(Though if a user has too few ratings they are probably new to the application so we should still shift the recommendations a bit so that this is only a small ``nudge'' factor).}
+\item Ratings are bounded integers from 1 to 5, so predictions should be clipped to $[1,5]$.
+\item Ten ratings carry limited information. Predictions for a new user should lean on population averages and shrink toward them when evidence is weak. \textit{(This is the reason for regularization, $\lambda$.)}
+\end{enumerate}
+
+\clearpage
 \heading{Initialization of Dataset:}
 
 To initialize data generation, I first started with simple cases and built from there.
@@ -89,20 +117,6 @@ We split the data into two parts, training and testing.
 \sourceimage[0.55]{testing-split.png}
 {\small\itshape Fig 2: breakdown of testing data. Blue: given to the model as input. Orange: withheld from the model and used to test the accuracy of the model. Note all white elements will still be assigned a number.\par}
 
-\heading{Assumptions and domain knowledge}
-
-\begin{enumerate}
-\item Users with similar interests in one area often have a shared interest in another area
-\item Taste is driven by a small number of hidden factors, such as genre, tone, era, or ``blockbuster vs. indie''. A user's rating is roughly how well their preferences line up with a movie's factors. \textit{(This is the low-rank assumption: $R\approx UV^\top$ with $k\ll1000$.)}
-\item Movies have an inherent quality, so some are rated higher by almost everyone. \textit{(Can potentially justify a per-movie mean term, e.g. if Avengers: Endgame is overwhelming popular we should probably recommend it to everyone)}
-\item Users differ in how harshly they rate, so one person's 3 is another's 4. \textit{(This justifies a per-user offset or normalzing the ratings in term of that user's percentile or z score, as in the baseline.)}
-\item Similar movies get similar ratings from the same user. If you liked one Lord of the Rings film, you likely liked the others. \textit{(This motivates item--item similarity and nearest neighbors.)}
-\item A user's taste is stable over the period the data covers. \textit{(We ignore when ratings were made as tracking preference evolution adds another dimension and is too complicated for this project).}
-\item Missing ratings are not random. People tend to watch, and so rate, movies they expect to like, so unrated movies skew lower than rated ones. \textit{(Though if a user has too few ratings they are probably new to the application so we should still shift the recommendations a bit so that this is only a small ``nudge'' factor).}
-\item Ratings are bounded integers from 1 to 5, so predictions should be clipped to $[1,5]$.
-\item Ten ratings carry limited information. Predictions for a new user should lean on population averages and shrink toward them when evidence is weak. \textit{(This is the reason for regularization, $\lambda$.)}
-\end{enumerate}
-
 \heading{Goal and testing}
 
 The input to this problem is a new user with a \textbf{small number of ratings from that user}, and we are trying to design an algorithm based on numerical analysis that predict these ratings without seeing them. We will measure prediction error using root mean squared error (RMSE) over the known ratings hidden for evaluation: $\mathrm{RMSE}=\sqrt{\frac{1}{N}\sum_{(u,i)\in H}(\widehat r_{ui}-r_{ui})^2}$, where $H$ is the set of hidden ratings and $N=|H|$. RMSE gives larger errors more weight because it squares each error before averaging and taking the square root.
@@ -122,7 +136,9 @@ r_i-a_i,&i\in S,\\
 \]
 We also concatenate a mask vector $d$ of equal length that is $1$ if $i\in S$ and $0$ otherwise, to distinguish a revealed rating equal to the baseline from a rating not revealed as input. With this augmented vector denoted by $s=(x^\top,d^\top)^\top$, we define $t=W_1s+c_1$, where $W_1$ is the weight matrix and $c_1$ is the bias vector. Now define $q=\tanh(t)$ to introduce nonlinearity, and define the predicted residual vector as $\widehat e=W_2q+c_2$. Adding the baseline gives the predicted rating $\widehat r_i=a_i+\widehat e_i$.
 
-We start this supervised learning by assigning the weights small random values and the biases zero, and use momentum gradient descent on the historical users' data to update the weights and biases. For each training example, some observed ratings are revealed as input and other observed ratings are hidden from the input and used as targets. We compare the predicted residuals with the actual residuals of these hidden ratings.
+We start this supervised learning by assigning the weights small random values and the biases zero, and use momentum gradient descent on the historical users' data to update the weights and biases. Each step is defined as $v_{j+1}=\beta v_j+\nabla_\theta L_j(\theta_j)$ and $\theta_{j+1}=\theta_j-\eta v_{j+1}$, starting from $v_0=0$. Here $\theta$ contains the weights and biases, $j$ indexes batch updates, $\eta$ is the learning rate, and $\beta$ is the momentum coefficient. The loss is $L_j(\theta)=\frac{1}{N_j}\|\widehat e_{H_j}-z_{H_j}\|_2^2+\lambda(\|W_1\|_F^2+\|W_2\|_F^2)$, where $H_j$ is the set of hidden target ratings in the batch, $N_j=|H_j|$, $\widehat e_{H_j}$ contains their predicted residuals, and $z_{H_j}$ contains their actual residuals. The last term penalizes large weights; the biases are not penalized.
+
+For each training example, some observed ratings are revealed as input and other observed ratings are hidden from the input and used as targets. We compare the predicted residuals with the actual residuals of these hidden ratings.
 
 % BEGIN supervised-learning figures
 \clearpage
@@ -133,12 +149,9 @@ We start this supervised learning by assigning the weights small random values a
 {\small\itshape Final new-user holdout: baseline RMSE 0.9962, neural network RMSE 0.9830 (1.32\% reduction), on the same 2,767 ratings from 68 users.\par}
 % END supervised-learning figures
 
-\heading{Method 2: Least squares on features (regression)}
-
-\textless Bohan Li currently working on this\textgreater
 
 \clearpage
-\heading{Method 3: Low-rank approximation via SVD (fill, then factor)}
+\heading{Method 2: Low-rank approximation via SVD (fill, then factor)}
 
 \sourceimage[0.87]{svd-notes-1.png}
 
@@ -153,16 +166,14 @@ Note baseline is movie mean plus a user offset, the model with no taste directio
 \sourceimage[0.45]{singular-values.png}
 
 \clearpage
-\heading{Method 4: Matrix factorization by optimization (fit only the known entries)}
 
-\textless Bohan Li currently working on this\textgreater
 
 \heading{Remarks}
 
-In the original netflix problem, non integer predictions are allowed, winners usually (since it was a progression of challenges) involved svd, k nearest neighbors, and neural networks. Two teams had almost identical results at the end but one team won because they submitted the result 20 minutes earlier. People questioned if rmse was an apt metric since just a 1\% fluctuation could completely change a user's top 10 movies.
+In the original Netflix Problem, non integer predictions are allowed, winners usually (since it was a progression of challenges) involved svd, k nearest neighbors, and neural networks. Two teams had almost identical results at the end but one team won because they submitted the result 20 minutes earlier. People questioned if rmse was an apt metric since just a 1\% fluctuation could completely change a user's top 10 movies.
 
-The winning team showed a 10.06\% improvement from netflix' own algorithm and a 0.8567 RMSE. We suspect that we only obtained low single digit improvement due to the scarcity in data such that the SVD or other method does not work as well; simplicity in our algorithms; and fundamental differences between our version and the original problem (for example in the original problem I think they did not have new users but rather just did not have access to hidden data from the old users )
+The winning team showed a 10.06\% improvement from Netflix' own algorithm and a 0.8567 RMSE. We suspect that we only obtained low single digit improvement due to the scarcity in data such that the SVD or other method does not work as well; simplicity in our algorithms; and fundamental differences between our version and the original problem (for example in the original problem they did not have new users but rather just did not have access to hidden data from the old users )
 
-Four netflix users sued netflix because it was possible to track down users using the given data set.
+Four Netflix users sued Netflix because it was possible to track down users using the given data set.
 
 \end{document}

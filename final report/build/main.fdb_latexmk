@@ -1,5 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796789423.72012 "main.tex" "build/main.pdf" "main" 1796789424.28715 0
+["pdflatex"] 1796793016.10906 "/Users/Patron/Desktop/Netflix Problem/final report/main.tex" "build/main.pdf" "main" 1796793016.72651 0
+  "/Users/Patron/Desktop/Netflix Problem/final report/main.tex" 1796793015.91175 13778 e865cd469dbcd928ca768b0c7b485d09 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ec-tlf.enc" 1698694482 2914 fdbc4a54b9bc76f4551b5303f2737d33 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/jknappen/ec/ecrm1095.tfm" 1136768653 3584 929cdff2b7a8c11bd4d49fd68cb0ae70 ""
@@ -9,6 +10,7 @@
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm7.tfm" 1246382020 940 228d6584342e91276bf566bcf9716b83 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/NewTXMI.tfm" 1572128992 1408 ef71a9098da4d5a1a85b5920860b6731 ""
+  "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/NewTXMI5.tfm" 1572128992 1608 3b4f5db1bef3c1dab5d5687ad287108b ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/NewTXMI7.tfm" 1572128992 1556 4df22ac3e5cc03ff0898d83d8817c6cf ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/ntx-Bold-tlf-t1.tfm" 1708895146 11564 e66d72473587e55f718c159f23e34b6e ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/ntx-Italic-tlf-t1.tfm" 1708895146 11524 8ba2f557ba7dc63d1e9e4c8cc65c9b60 ""
@@ -33,6 +35,7 @@
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/txmiaX.tfm" 1736550153 1708 e6ab41b8c6f33e297f8c7977f1424a40 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/tfm/public/newtx/txsys.tfm" 1724614892 1656 68b5079c64f1cefe2cf442b6a60cf2fd ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb" 1724614892 32409 aee30089ce2d804d7327a2f8ccff0462 ""
+  "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI5.pfb" 1572128992 35776 3cf3205badc1a3a38b65b34f4cef78d9 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb" 1572128992 34733 61fa3c01fac511e451670c1b454ff211 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txexs.pfb" 1621283831 33424 f912ebe54685d0a65d3c046e3d517e38 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/type1/public/newtx/txmiaX.pfb" 1736550153 65081 1217ccf27de85b7db49806ee29c16745 ""
@@ -43,6 +46,7 @@
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/vf/public/newtx/ntx-Regular-tlf-ot1.vf" 1583272976 956 44be8e0aea9c6d145fc21c9948a6b4b5 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/vf/public/newtx/ntxexx.vf" 1699567298 1716 73c8d39d4c3ace9ec98a8f066bb3b494 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/vf/public/newtx/ntxmi.vf" 1724614892 2600 81386b40b010afb86643b695ffc490aa ""
+  "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/vf/public/newtx/ntxmi5.vf" 1622753257 2576 88daa4b706569a56d57e84309e07991c ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/vf/public/newtx/ntxmi7.vf" 1622753257 2576 4000b56c7179792370b883556f71007a ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/vf/public/newtx/ntxmia.vf" 1724614892 2052 32313fcb5c0cec3f7956da7328e62ee4 ""
   "/Users/Patron/Library/TinyTeX/texmf-dist/fonts/vf/public/newtx/ntxsy.vf" 1724614892 1792 7cf99effbd74f7851ca7683a6d12b685 ""
@@ -116,8 +120,8 @@
   "/Users/Patron/Library/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1796787553 173727 5659b6c44bad7adc5eb3ac4a3d916559 ""
   "/Users/Patron/Library/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1791170032 2264064 925403f9f21f0668afe63e4f7be0f2d7 ""
   "/Users/Patron/Library/TinyTeX/texmf.cnf" 1789269867 637 edd806fb06a89761a6034e1968af9017 ""
-  "build/main.aux" 1796789424.18017 1011 711ce9144edeee1750fb23cf60bd156c "pdflatex"
-  "build/main.toc" 1796789424.18091 609 e3f574cb5a0901bc853cd9ed1d320f80 "pdflatex"
+  "build/main.aux" 1796793016.61329 831 6c76ad07d200da22cb23d85cde5a4ad9 "pdflatex"
+  "build/main.toc" 1796793016.61393 470 b66e0b42ebf7096a0a0899aee6c1484b "pdflatex"
   "figures/data-comparison-1.png" 1796786795.16112 359574 24e0e46e61d533c70210919bb688eed5 ""
   "figures/data-comparison-2.png" 1796786795.16212 360003 65fa20ff2db74b1c8b4bef1aa95745f4 ""
   "figures/historical-vs-new.png" 1796786795.1637 386978 d70f3f074fd54596641ee2b03ab542b0 ""
@@ -130,7 +134,7 @@
   "figures/svd-notes-2.png" 1796786795.16724 158722 08abcfe84157025e4f64a5fd518b9f0a ""
   "figures/testing-split.png" 1796786795.16921 242127 ba8422b2df9791ee24ae300788624f76 ""
   "figures/training-split.png" 1796786795.17049 870071 90760d85880138efd5ffe410d5c16a6c ""
-  "main.tex" 1796789422.61861 12556 a033494483681135bdc61c0f2c2e4457 ""
+  "main.tex" 1796793015.91175 13778 e865cd469dbcd928ca768b0c7b485d09 ""
   (generated)
   "build/main.aux"
   "build/main.log"
