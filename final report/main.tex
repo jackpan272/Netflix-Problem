@@ -168,6 +168,26 @@ Note baseline is movie mean plus a user offset, the model with no taste directio
 \clearpage
 
 
+\heading{Method 3: Iterative SVD / matrix completion (handle the NaNs properly)}
+
+The problem with the previous approach (Method 2) is that NaN/empty values are filled in with the following procedure (cropped from image in Method 2):
+
+\sourceimage[0.30]{svd-fill-crop.png}
+
+Since 98\% of our dataset matrix is filled with empty vals, Method 2 works off filling in NaNs with averages based on the 900 historical user ratings we already have. Method 2 treats these filled in values as real ratings so rather than just running SVD on those averages ONCE, iterative SVD continuously computes new guesses recalibrated from its previous guesses.
+
+\sourceimage[0.40]{m4_overfitting.png}
+
+As seen above, iterative SVD with rank $k=40$ significantly dropped the error on training data ($0.64 \to 0.10$), but on new data the error rate was negligibly altered ($\pm 0.0002$). In order to fix this I added soft imputation on top of the reiterative SVD method:
+
+After each SVD iteration I applied a ``penalty'' to minimize the strength of every taste direction by the same (relatively small) singular value amount. This regularized the taste directions so strong values survived while noise from the data essentially got wiped and weak patterns that cause noise and ultimately overfitting get removed (diagram below shows convergence with varying values of lambda removed from the singular values from soft imputation):
+
+\sourceimage[0.40]{m4_convergence.png}
+
+Ultimately RMSE came out to be 0.9908 for the finalized version of soft imputation + iterative SVD over 20 random splits (which basically matched the tuned SVD model in Method 2) but this process still shows a nice way to reduce inaccuracy from the 1.0127 model with no taste directions. The improvement in accuracy is not to be credited to the iterative model though since it didn't find anything the tuned SVD model found. The applied ridge penalty reduced inaccuracy by 2\% and the soft imputation process allowed the iterations to converge faster.
+
+\clearpage
+
 \heading{Remarks}
 
 In the original Netflix Problem, non integer predictions are allowed, winners usually (since it was a progression of challenges) involved svd, k nearest neighbors, and neural networks. Two teams had almost identical results at the end but one team won because they submitted the result 20 minutes earlier. People questioned if rmse was an apt metric since just a 1\% fluctuation could completely change a user's top 10 movies.

@@ -1,0 +1,27 @@
+{
+  "Baseline (movie mean + user offset)": {
+    "official_split_rmse": 0.9961645582809397,
+    "random_splits_mean": 1.0127187291952426,
+    "random_splits_std": 0.008759515498262243
+  },
+  "Method 3: fill once (group setting k=10, ridge 1)": {
+    "official_split_rmse": 0.9865378912223034,
+    "random_splits_mean": 1.002020920415808,
+    "random_splits_std": 0.007888655261974136
+  },
+  "Method 3: fill once (tuned k=20, ridge 10)": {
+    "official_split_rmse": 0.9874216386887342,
+    "random_splits_mean": 0.9906952699644984,
+    "random_splits_std": 0.007541656926750986
+  },
+  "Method 4a: iterative SVD (k=40, ridge 10)": {
+    "official_split_rmse": 0.9876804328722708,
+    "random_splits_mean": 0.9909366173975229,
+    "random_splits_std": 0.007491328776725962
+  },
+  "Method 4b: soft-impute (lambda=15, ridge 10)": {
+    "official_split_rmse": 0.9875167952121926,
+    "random_splits_mean": 0.9908183669752152,
+    "random_splits_std": 0.00751925982231534
+  }
+}
